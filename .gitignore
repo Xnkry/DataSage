@@ -1,0 +1,59 @@
+
+# Maven build files
+target/
+*.class
+*.jar
+*.war
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code / VSCodium
+.vscode/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Database credentials and secrets
+.env
+.env.*
+!.env.example
+config.properties
+database.properties
+secrets.properties
+*.pem
+*.key
+
+# Local databases
+*.db
+*.sqlite
+*.duckdb
+*.duckdb.wal
+
+# Local datasets
+datasets/*
+!datasets/.gitkeep
+
+# Generated dashboards
+dashboards/
+
+# Python (future AI service)
+__pycache__/
+.venv/
+venv/
+*.pyc
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Operating system
+.DS_Store
+Thumbs.db
