@@ -1,0 +1,281 @@
+{
+  "type": "object",
+  "properties": {
+    "phase": {
+      "type": "string",
+      "enum": [
+        "PROFILE",
+        "CLEANING_PLAN",
+        "ANALYSIS_PLAN",
+        "FINAL_REPORT",
+        "FOLLOW_UP",
+        "ERROR"
+      ]
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "requested_operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ANALYZE",
+              "HISTOGRAM",
+              "PROFILE"
+            ]
+          },
+          "plan": {
+            "type": "object",
+            "properties": {
+              "intent": {
+                "type": "string",
+                "enum": [
+                  "summary",
+                  "chart",
+                  "table",
+                  "clarify"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "chartType": {
+                "type": "string",
+                "enum": [
+                  "bar",
+                  "horizontal_bar",
+                  "line",
+                  "pie",
+                  "doughnut",
+                  "scatter",
+                  "kpi",
+                  "table"
+                ]
+              },
+              "groupBy": {
+                "type": "string"
+              },
+              "metric": {
+                "type": "string"
+              },
+              "aggregation": {
+                "type": "string",
+                "enum": [
+                  "COUNT",
+                  "SUM",
+                  "AVG",
+                  "MIN",
+                  "MAX",
+                  "MEDIAN",
+                  "STDDEV_SAMP",
+                  "VAR_SAMP",
+                  "CORR",
+                  "NONE"
+                ]
+              },
+              "timeBucket": {
+                "type": "string",
+                "enum": [
+                  "NONE",
+                  "DAY",
+                  "MONTH",
+                  "YEAR"
+                ]
+              },
+              "filters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "column": {
+                      "type": "string"
+                    },
+                    "operator": {
+                      "type": "string",
+                      "enum": [
+                        "EQ",
+                        "NE",
+                        "GT",
+                        "GE",
+                        "LT",
+                        "LE",
+                        "IS_NULL",
+                        "NOT_NULL"
+                      ]
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "column",
+                    "operator",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "ASC",
+                  "DESC"
+                ]
+              },
+              "limit": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "intent",
+              "title",
+              "chartType",
+              "groupBy",
+              "metric",
+              "aggregation",
+              "timeBucket",
+              "filters",
+              "direction",
+              "limit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "operation_id",
+          "kind",
+          "plan"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cleaning_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "DROP_DUPLICATES"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation_id",
+          "action",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "charts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chart_id": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "interpretation": {
+            "type": "string"
+          },
+          "limitations": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "chart_id",
+          "operation_id",
+          "title",
+          "purpose",
+          "interpretation",
+          "limitations",
+          "evidence_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "report": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "text",
+          "evidence_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "suggested_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "phase",
+    "dataset_id",
+    "message",
+    "requested_operations",
+    "cleaning_plan",
+    "charts",
+    "report",
+    "warnings",
+    "suggested_questions"
+  ],
+  "additionalProperties": false
+}

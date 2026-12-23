@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 48" width="245" height="48" role="img" aria-label="DataSage">
+<path d="M24 3 43 14v22L24 47 5 36V14Z" fill="#282d35"/>
+<path d="M14 23h4v8h-4zm8-7h4v17h-4zm8 4h4v8h-4z" fill="#fff"/>
+<circle cx="37" cy="10" r="5" fill="#3185ff"/>
+<text x="57" y="34" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="30" fill="#282d35">datasage</text>
+</svg>

@@ -1,0 +1,116 @@
+{
+  "type": "object",
+  "properties": {
+    "intent": {
+      "type": "string",
+      "enum": [
+        "summary",
+        "chart",
+        "table",
+        "clarify"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "chartType": {
+      "type": "string",
+      "enum": [
+        "bar",
+        "horizontal_bar",
+        "line",
+        "pie",
+        "doughnut",
+        "scatter",
+        "kpi",
+        "table"
+      ]
+    },
+    "groupBy": {
+      "type": "string"
+    },
+    "metric": {
+      "type": "string"
+    },
+    "aggregation": {
+      "type": "string",
+      "enum": [
+        "COUNT",
+        "SUM",
+        "AVG",
+        "MIN",
+        "MAX",
+        "MEDIAN",
+        "STDDEV_SAMP",
+        "VAR_SAMP",
+        "CORR",
+        "NONE"
+      ]
+    },
+    "timeBucket": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "DAY",
+        "MONTH",
+        "YEAR"
+      ]
+    },
+    "filters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "column": {
+            "type": "string"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "EQ",
+              "NE",
+              "GT",
+              "GE",
+              "LT",
+              "LE",
+              "IS_NULL",
+              "NOT_NULL"
+            ]
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "column",
+          "operator",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "ASC",
+        "DESC"
+      ]
+    },
+    "limit": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "intent",
+    "title",
+    "chartType",
+    "groupBy",
+    "metric",
+    "aggregation",
+    "timeBucket",
+    "filters",
+    "direction",
+    "limit"
+  ],
+  "additionalProperties": false
+}

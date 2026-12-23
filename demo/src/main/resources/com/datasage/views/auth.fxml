@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.datasage.ui.Brand?>
+<?import com.datasage.ui.ProviderIcon?>
+<?import com.datasage.ui.DataField?>
+<HBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.datasage.controller.AuthController" styleClass="auth-root">
+    <VBox styleClass="auth-story" spacing="24" prefWidth="565" minWidth="445" HBox.hgrow="ALWAYS">
+        <Brand/>
+        <Region prefHeight="12" VBox.vgrow="SOMETIMES"/>
+        <HBox><Label text="●" styleClass="blue-dot"/><Label text="  A LITTLE DATA. A LOT OF POSSIBILITY." styleClass="eyebrow"/></HBox>
+        <VBox spacing="12">
+            <Label text="Your data,&#10;in perspective." styleClass="hero" wrapText="true"/>
+            <Label text="Connect the dots. Find the patterns.&#10;Make your next move with clarity." styleClass="story-description" wrapText="true"/>
+        </VBox>
+        <StackPane VBox.vgrow="ALWAYS" minHeight="255">
+            <DataField fx:id="dataField"/>
+            <VBox styleClass="floating-insight" maxWidth="167" maxHeight="72" translateX="-105" translateY="82" mouseTransparent="true">
+                <Label text="INSIGHT, IN MOTION" styleClass="micro"/>
+                <HBox spacing="8" alignment="CENTER_LEFT"><Label text="+18.6%" styleClass="small-metric"/><Label text="↗" styleClass="green-text"/></HBox>
+                <Label text="Illustrative growth" styleClass="tiny-muted"/>
+            </VBox>
+        </StackPane>
+        <HBox spacing="8" alignment="CENTER_LEFT"><Label text="●" styleClass="mint-dot"/><Label text="A calmer way to work with data." styleClass="muted"/></HBox>
+        <CheckBox fx:id="reducedMotion" text="Reduce motion" styleClass="motion-toggle"/>
+    </VBox>
+    <ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" styleClass="auth-scroll" HBox.hgrow="ALWAYS" prefWidth="600" minWidth="470">
+        <VBox alignment="CENTER" fillWidth="true" styleClass="auth-form-wrap" minHeight="-Infinity">
+            <VBox spacing="16" maxWidth="370" minHeight="-Infinity">
+                <HBox styleClass="segmented" spacing="4">
+                    <ToggleButton fx:id="signInTab" text="Sign in" onAction="#showSignIn" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <ToggleButton fx:id="signUpTab" text="Create account" onAction="#showSignUp" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <VBox spacing="10"><Label text="YOUR WORKSPACE, AWAITING." styleClass="eyebrow"/><Label fx:id="title" styleClass="auth-title" wrapText="true"/><Label fx:id="subtitle" styleClass="muted" wrapText="true"/></VBox>
+                <VBox spacing="10">
+                    <Button fx:id="googleSignIn" text="Continue with Google" onAction="#googleSignIn" maxWidth="Infinity" graphicTextGap="12" styleClass="provider-button">
+                        <graphic><ProviderIcon provider="google"/></graphic>
+                    </Button>
+                </VBox>
+                <Label text="or use your email and password" styleClass="tiny-muted" alignment="CENTER" maxWidth="Infinity"/>
+                <VBox fx:id="usernameGroup" spacing="7"><Label text="Username" labelFor="$username" styleClass="field-label"/><TextField fx:id="username" promptText="e.g. alex.morgan"/></VBox>
+                <VBox spacing="7"><Label text="Email address" labelFor="$email" styleClass="field-label"/><TextField fx:id="email" promptText="you@example.com"/></VBox>
+                <VBox spacing="7"><Label text="Password" labelFor="$password" styleClass="field-label"/><PasswordField fx:id="password" promptText="Enter your password" onAction="#submit"/><Label fx:id="passwordHint" text="Use a memorable passphrase, 10–128 characters." styleClass="tiny-muted" wrapText="true"/></VBox>
+                <VBox fx:id="confirmationGroup" spacing="7"><Label text="Confirm password" labelFor="$confirmation" styleClass="field-label"/><PasswordField fx:id="confirmation" promptText="Enter your password again" onAction="#submit"/></VBox>
+                <Label fx:id="message" styleClass="form-message" wrapText="true" minHeight="36"/>
+                <HBox spacing="10" alignment="CENTER"><ProgressIndicator fx:id="busy" visible="false" managed="false" prefWidth="22" prefHeight="22"/><Button fx:id="submit" onAction="#submit" styleClass="primary" maxWidth="Infinity" HBox.hgrow="ALWAYS" defaultButton="true"/></HBox>
+                <Button fx:id="cancelOAuth" text="Cancel browser sign-in" onAction="#cancelOAuth" visible="false" managed="false" styleClass="link-button"/>
+                <HBox spacing="4" alignment="CENTER"><Label fx:id="switchPrompt" styleClass="muted"/><Button fx:id="switchMode" onAction="#toggleMode" styleClass="link-button"/></HBox>
+                <Separator/>
+                <Label text="Your account is private. Your next insight is yours." styleClass="tiny-muted" wrapText="true" alignment="CENTER" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

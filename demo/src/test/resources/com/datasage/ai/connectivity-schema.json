@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "status": { "type": "string", "enum": ["ok"] },
+    "provider": { "type": "string", "enum": ["groq"] },
+    "message": { "type": "string" },
+    "execution": { "type": "string", "enum": ["local_duckdb"] }
+  },
+  "required": ["status", "provider", "message", "execution"],
+  "additionalProperties": false
+}

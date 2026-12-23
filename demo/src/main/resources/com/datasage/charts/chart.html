@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<style>html,body,#chart{width:100%;height:100%;margin:0;background:#ffffff;overflow:hidden}</style>
+<script src="echarts.min.js"></script></head><body><div id="chart"></div><script>
+var chart=echarts.init(document.getElementById('chart'), null, {renderer:'canvas'});
+window.chartReady=false;
+chart.on('finished',function(){window.chartReady=true;});
+function renderChart(json){ window.chartReady=false; chart.setOption(JSON.parse(json), true); chart.resize(); }
+try {
+ if (location.hash.length > 1) {
+  var bytes=Uint8Array.from(atob(location.hash.substring(1)),function(c){return c.charCodeAt(0);});
+  renderChart(new TextDecoder('utf-8').decode(bytes));
+ }
+} catch(error) {
+ document.getElementById('chart').textContent='Chart unavailable. Open the calculated data below.';
+}
+window.addEventListener('resize',function(){chart.resize();});
+</script></body></html>

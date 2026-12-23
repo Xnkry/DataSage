@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.shape.Circle?>
+<?import com.datasage.ui.Brand?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.datasage.controller.DashboardController" styleClass="dashboard">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="205" minWidth="205" spacing="26">
+            <Brand/>
+            <VBox spacing="8">
+                <Label text="WORKSPACE" styleClass="micro"/>
+                <Button text="◉    Overview" styleClass="nav-active" maxWidth="Infinity" onAction="#overview"/>
+                <Button text="▤    Sample datasets" styleClass="nav-button" maxWidth="Infinity" onAction="#showDatasets"/>
+            </VBox>
+            <VBox spacing="14" styleClass="sidebar-note"><Label text="A clearer picture." styleClass="field-label"/><Label text="Your account is live. Explore the workspace with sample analytics." wrapText="true" styleClass="muted"/><Label text="●  Sample data" styleClass="sample-pill"/></VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <CheckBox fx:id="reducedMotion" text="Reduce motion" styleClass="motion-toggle"/>
+            <Separator/>
+            <VBox spacing="5"><Label fx:id="sidebarName" styleClass="field-label"/><Label fx:id="sidebarEmail" styleClass="tiny-muted" wrapText="true"/></VBox>
+            <Button text="↪    Sign out" onAction="#signOut" styleClass="nav-button" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <BorderPane>
+            <top>
+                <HBox styleClass="topbar" spacing="18" alignment="CENTER_LEFT">
+                    <Label text="Workspace  /  Overview" styleClass="muted"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="●  Sample analytics" styleClass="sample-pill"/>
+                    <Label fx:id="avatar" styleClass="avatar" alignment="CENTER" minWidth="34" minHeight="34"/>
+                </HBox>
+            </top>
+            <center>
+                <ScrollPane fx:id="scroll" fitToWidth="true" hbarPolicy="NEVER">
+                    <VBox styleClass="dashboard-content" spacing="20">
+                        <HBox alignment="CENTER_LEFT" spacing="20">
+                            <VBox spacing="5"><Label text="Overview" styleClass="page-title"/><Label fx:id="greeting" styleClass="muted"/></VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <ComboBox fx:id="period" prefWidth="135" accessibleText="Chart date range"/>
+                        </HBox>
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                            <VBox spacing="18" HBox.hgrow="ALWAYS" minWidth="440">
+                                <VBox styleClass="card" spacing="10">
+                                    <HBox alignment="CENTER_LEFT" spacing="8"><Label text=" " styleClass="accent-peach"/><Label text="Total customers" styleClass="card-title"/><Region HBox.hgrow="ALWAYS"/><Label text="Sample dataset" styleClass="tiny-muted"/></HBox>
+                                    <Label fx:id="customerCount" text="1,509 customers" styleClass="metric"/>
+                                    <HBox spacing="8"><Label text="↗  18.6%" styleClass="growth-pill"/><Label text="vs. previous period · illustrative" styleClass="tiny-muted"/></HBox>
+                                    <LineChart fx:id="customerChart" animated="false" legendVisible="false" createSymbols="false" prefHeight="215" minHeight="195" verticalGridLinesVisible="false" horizontalZeroLineVisible="false" verticalZeroLineVisible="false">
+                                        <xAxis><CategoryAxis tickLabelGap="8"/></xAxis>
+                                        <yAxis><NumberAxis lowerBound="0" upperBound="2000" tickUnit="500" autoRanging="false" minorTickVisible="false"/></yAxis>
+                                    </LineChart>
+                                    <Separator/>
+                                    <HBox spacing="10" alignment="CENTER_LEFT"><VBox spacing="5"><Label text="Good decisions start with a little curiosity." styleClass="field-label" wrapText="true"/><Label text="Explore the sample trends below." styleClass="tiny-muted"/></VBox><Region HBox.hgrow="ALWAYS"/><Label text="↗" styleClass="round-arrow"/></HBox>
+                                </VBox>
+                                <VBox styleClass="card" spacing="10">
+                                    <HBox spacing="8"><Label text=" " styleClass="accent-purple"/><Label text="Traffic channels" styleClass="card-title"/><Region HBox.hgrow="ALWAYS"/><Label text="Sample visits" styleClass="tiny-muted"/></HBox>
+                                    <StackedBarChart fx:id="trafficChart" animated="false" legendVisible="true" prefHeight="235" minHeight="210" categoryGap="24" verticalGridLinesVisible="false">
+                                        <xAxis><CategoryAxis/></xAxis><yAxis><NumberAxis minorTickVisible="false"/></yAxis>
+                                    </StackedBarChart>
+                                </VBox>
+                            </VBox>
+                            <VBox spacing="18" prefWidth="265" minWidth="230" maxWidth="290">
+                                <VBox styleClass="card" spacing="12"><HBox spacing="8"><Label text=" " styleClass="accent-peach"/><Label text="Your workspace" styleClass="card-title"/></HBox><Label text="A fresh perspective." styleClass="side-title"/><Label text="One place to spot patterns and turn numbers into your next move." styleClass="muted" wrapText="true"/><Label text="Account connected" styleClass="growth-pill"/></VBox>
+                                <VBox styleClass="card" spacing="10">
+                                    <HBox spacing="8"><Label text=" " styleClass="accent-cyan"/><Label text="Top device" styleClass="card-title"/></HBox>
+                                    <StackPane prefHeight="170" minHeight="170">
+                                        <PieChart fx:id="deviceChart" animated="false" legendVisible="false" labelsVisible="false" startAngle="90" prefHeight="170" minHeight="170"/>
+                                        <Circle radius="48" fill="WHITE" mouseTransparent="true"/>
+                                        <VBox alignment="CENTER" mouseTransparent="true"><Label text="94.9%" styleClass="donut-value"/><Label text="Desktop" styleClass="tiny-muted"/></VBox>
+                                    </StackPane>
+                                    <HBox spacing="12" alignment="CENTER"><VBox spacing="5"><Label text="●  Mobile" styleClass="tiny-muted"/><Label text="4.8%" styleClass="field-label"/></VBox><VBox spacing="5"><Label text="●  Tablet" styleClass="tiny-muted"/><Label text="0.3%" styleClass="field-label"/></VBox><VBox spacing="5"><Label text="●  Desktop" styleClass="tiny-muted"/><Label text="94.9%" styleClass="field-label"/></VBox></HBox>
+                                </VBox>
+                                <VBox styleClass="card" spacing="13">
+                                    <HBox spacing="8"><Label text=" " styleClass="accent-purple"/><Label text="Top countries" styleClass="card-title"/></HBox>
+                                    <VBox spacing="10">
+                                        <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Vietnam" minWidth="85" styleClass="tiny-muted"/><ProgressBar progress="0.91" styleClass="country-mint" HBox.hgrow="ALWAYS" maxWidth="Infinity"/></HBox>
+                                        <HBox spacing="10" alignment="CENTER_LEFT"><Label text="United States" minWidth="85" styleClass="tiny-muted"/><ProgressBar progress="0.72" HBox.hgrow="ALWAYS" maxWidth="Infinity"/></HBox>
+                                        <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Indonesia" minWidth="85" styleClass="tiny-muted"/><ProgressBar progress="0.44" styleClass="country-mint" HBox.hgrow="ALWAYS" maxWidth="Infinity"/></HBox>
+                                        <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Morocco" minWidth="85" styleClass="tiny-muted"/><ProgressBar progress="0.30" styleClass="country-mint" HBox.hgrow="ALWAYS" maxWidth="Infinity"/></HBox>
+                                    </VBox>
+                                </VBox>
+                            </VBox>
+                        </HBox>
+                        <VBox fx:id="datasets" styleClass="card" spacing="14">
+                            <HBox alignment="CENTER_LEFT" spacing="12"><Label text="Sample datasets" styleClass="card-title"/><Region HBox.hgrow="ALWAYS"/><TextField fx:id="search" promptText="Search datasets…" prefWidth="220" accessibleText="Search sample datasets"/></HBox>
+                            <TableView fx:id="datasetTable" prefHeight="155" minHeight="155">
+                                <columns><TableColumn fx:id="nameColumn" text="Dataset" prefWidth="300"/><TableColumn fx:id="rowsColumn" text="Rows" prefWidth="160"/><TableColumn fx:id="sourceColumn" text="Source" prefWidth="230"/></columns>
+                            </TableView>
+                        </VBox>
+                        <Label text="Illustrative analytics · Your account is stored in MariaDB. Charts do not represent live business data." styleClass="tiny-muted" wrapText="true"/>
+                    </VBox>
+                </ScrollPane>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.datasage.ui.Brand?>
+<?import com.datasage.ui.InsightField?>
+<?import com.datasage.ui.StudioIcon?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.datasage.controller.WorkspaceController" styleClass="studio">
+ <left><VBox styleClass="studio-sidebar" prefWidth="198" minWidth="180" spacing="8">
+  <Brand/>
+  <Label text="YOUR ANALYSIS STUDIO" styleClass="studio-micro"/>
+  <Button text="New conversation" onAction="#newAnalysis" styleClass="studio-new" maxWidth="Infinity" graphicTextGap="10"><graphic><StudioIcon kind="plus"/></graphic></Button>
+  <Label text="WORKSPACE" styleClass="studio-section-label"/>
+  <Button text="Assistant" onAction="#showAssistant" styleClass="studio-nav-active" maxWidth="Infinity" graphicTextGap="12"><graphic><StudioIcon kind="chat"/></graphic></Button>
+  <Button text="Your datasets" onAction="#showDatasets" styleClass="studio-nav" maxWidth="Infinity" graphicTextGap="12"><graphic><StudioIcon kind="table"/></graphic></Button>
+  <Button text="Dashboards" onAction="#showCharts" styleClass="studio-nav" maxWidth="Infinity" graphicTextGap="12"><graphic><StudioIcon kind="grid"/></graphic></Button>
+  <Button text="History" onAction="#showHistory" styleClass="studio-nav" maxWidth="Infinity" graphicTextGap="12"><graphic><StudioIcon kind="history"/></graphic></Button>
+  <Region VBox.vgrow="ALWAYS"/>
+  <VBox spacing="8" styleClass="studio-local-note"><Label text="Your data stays yours." styleClass="studio-note-title" wrapText="true"/><Label text="Private rows stay local. Every chart starts with a real calculation." wrapText="true" styleClass="studio-small"/></VBox>
+  <CheckBox fx:id="reducedMotion" text="Reduce motion" styleClass="studio-motion"/>
+  <Button text="Settings &amp; privacy" onAction="#settings" styleClass="studio-nav" maxWidth="Infinity" graphicTextGap="12"><graphic><StudioIcon kind="info"/></graphic></Button>
+  <Separator/>
+  <Label fx:id="sidebarName" styleClass="studio-account"/><Label fx:id="sidebarEmail" styleClass="studio-small" wrapText="true"/>
+  <Button text="Sign out" onAction="#signOut" styleClass="studio-nav" maxWidth="Infinity" graphicTextGap="12"><graphic><StudioIcon kind="logout"/></graphic></Button>
+ </VBox></left>
+ <center><VBox>
+  <HBox styleClass="studio-topbar" alignment="CENTER_LEFT" spacing="12"><Label text="Workspace" styleClass="studio-small"/><Label text="/" styleClass="studio-small"/><Label text="Ask your data" styleClass="studio-top-title"/><Region HBox.hgrow="ALWAYS"/><Label text="●  LOCAL ANALYTICS" styleClass="studio-live"/><Button fx:id="exportButton" text="Export report" onAction="#exportJson" disable="true" styleClass="studio-secondary" graphicTextGap="8"><graphic><StudioIcon kind="arrow"/></graphic></Button></HBox>
+  <ScrollPane fx:id="chatScroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="studio-scroll">
+   <VBox fx:id="studioContent" alignment="TOP_CENTER" spacing="20" styleClass="studio-content">
+    <StackPane fx:id="heroPane" prefHeight="220" minHeight="200" maxHeight="240" maxWidth="1120">
+     <InsightField fx:id="insightField"/>
+     <VBox alignment="CENTER" spacing="12" mouseTransparent="true">
+      <Label text="✦   A LITTLE CURIOSITY. A LOT OF INSIGHT." styleClass="studio-eyebrow"/>
+      <Label text="Every dataset has a story." styleClass="studio-hero" wrapText="true" textAlignment="CENTER"/>
+      <Label text="Let's find yours." styleClass="studio-hero-accent"/>
+      <Label text="Drop in a CSV. Ask a question. See the bigger picture." styleClass="studio-subtitle" wrapText="true" textAlignment="CENTER"/>
+     </VBox>
+    </StackPane>
+    <VBox spacing="0" maxWidth="850" styleClass="studio-composer">
+     <TextArea fx:id="question" promptText="What would you like to discover in your data?" wrapText="true" prefRowCount="2" minHeight="76" prefHeight="86" maxHeight="120"/>
+     <HBox spacing="10" alignment="CENTER_LEFT" styleClass="studio-composer-actions">
+      <Button fx:id="importButton" text="Attach CSV" onAction="#importCsv" styleClass="studio-attach" graphicTextGap="8"><graphic><StudioIcon kind="upload"/></graphic></Button>
+      <Button fx:id="demoButton" text="Try a demo" onAction="#loadDemo" styleClass="studio-text-button"/>
+      <Region HBox.hgrow="ALWAYS"/><ProgressIndicator fx:id="busy" visible="false" managed="false" prefWidth="20" prefHeight="20"/>
+      <Button fx:id="sendButton" text="Ask DataSage" onAction="#send" styleClass="studio-send" graphicTextGap="10" contentDisplay="RIGHT" disable="true"><graphic><StudioIcon kind="arrow"/></graphic></Button>
+     </HBox>
+    </VBox>
+    <FlowPane alignment="CENTER" hgap="8" vgap="8" maxWidth="900" prefWrapLength="850">
+     <Button text="Explain my dataset" onAction="#describe" styleClass="studio-chip" graphicTextGap="8"><graphic><StudioIcon kind="spark"/></graphic></Button>
+     <Button text="Build an overview" onAction="#buildOverview" styleClass="studio-chip" graphicTextGap="8"><graphic><StudioIcon kind="grid"/></graphic></Button>
+     <Button fx:id="suggestion" text="Compare &amp; visualize" onAction="#suggestChart" styleClass="studio-chip" graphicTextGap="8"><graphic><StudioIcon kind="arrow"/></graphic></Button>
+     <Button text="Check data quality" onAction="#showQuality" styleClass="studio-chip" graphicTextGap="8"><graphic><StudioIcon kind="table"/></graphic></Button>
+    </FlowPane>
+    <Label fx:id="status" text="Start with a CSV or explore the demo. Your next insight is one question away." styleClass="studio-status" wrapText="true" maxWidth="850" alignment="CENTER" textAlignment="CENTER"/>
+    <HBox fx:id="datasetStrip" spacing="12" alignment="CENTER_LEFT" maxWidth="1120" styleClass="studio-dataset-strip" visible="false" managed="false"><StudioIcon kind="table"/><VBox spacing="4" HBox.hgrow="ALWAYS"><Label fx:id="datasetInfo" styleClass="studio-note-title"/><Label text="Original import preview · up to 200 rows · statistics use the working copy" styleClass="studio-small"/></VBox><ComboBox fx:id="datasetPicker" promptText="Switch dataset" prefWidth="210"/></HBox>
+    <HBox fx:id="metricStrip" spacing="12" maxWidth="1120" visible="false" managed="false"/>
+    <VBox fx:id="narrativeBox" maxWidth="1120" spacing="12" styleClass="studio-narrative" visible="false" managed="false"/>
+    <VBox fx:id="messages" maxWidth="1000" spacing="12"/>
+    <VBox fx:id="resultsSection" maxWidth="1120" spacing="12" visible="false" managed="false">
+     <HBox alignment="CENTER_LEFT"><VBox spacing="5"><Label text="A clearer picture" styleClass="studio-results-title"/><Label text="Different perspectives. One dataset. Real calculations." styleClass="studio-small"/></VBox><Region HBox.hgrow="ALWAYS"/><Label text="INTERACTIVE EXPLORATION" styleClass="studio-micro"/></HBox>
+     <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE" minHeight="380" prefHeight="900">
+      <Tab fx:id="chartsTab" text="Visual overview"><ScrollPane fitToWidth="true" hbarPolicy="NEVER"><TilePane fx:id="chartCards" prefColumns="2" prefTileWidth="420" hgap="14" vgap="14" styleClass="studio-chart-grid"/></ScrollPane></Tab>
+      <Tab fx:id="previewTab" text="Dataset preview"><TableView fx:id="preview"/></Tab>
+      <Tab fx:id="statisticsTab" text="Statistics &amp; quality"><TableView fx:id="statistics"/></Tab>
+     </TabPane>
+    </VBox>
+    <Label text="AI helps interpret. DuckDB calculates. Raw rows stay on your device." styleClass="studio-footer"/>
+   </VBox>
+  </ScrollPane>
+ </VBox></center>
+</BorderPane>
